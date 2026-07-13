@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide / Guia - Halo MCC Custom Backgrounds</title>
+<style>
+  :root {
+    --verde: #5ec26a;
+    --verde-osc: #2e7d3a;
+    --azul: #6fc3df;
+    --fondo: #0d1117;
+    --panel: #161d27;
+    --panel2: #1d2634;
+    --texto: #dbe4ee;
+    --gris: #8b98a9;
+    --amarillo: #e3c352;
+    --rojo: #e06c75;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 16px 60px;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  .contenedor { max-width: 860px; margin: 0 auto; }
+  header { text-align: center; padding: 30px 10px 10px; }
+  header h1 { margin: 0; font-size: 2rem; color: var(--verde); letter-spacing: 1px; }
+  header p.sub { color: var(--gris); margin-top: 8px; }
+  .lang-switch {
+    display: flex; justify-content: center; gap: 8px; margin: 18px 0 0;
+  }
+  .lang-switch button {
+    background: var(--panel2); color: var(--texto); border: 1px solid #2a3646;
+    border-radius: 999px; padding: 8px 20px; font-size: 0.95rem; cursor: pointer;
+    font-weight: 600;
+  }
+  .lang-switch button.activo { background: var(--verde-osc); border-color: var(--verde); color: #fff; }
+  .tarjeta {
+    background: var(--panel);
+    border: 1px solid #2a3646;
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin: 22px 0;
+  }
+  .paso { display: flex; gap: 18px; align-items: flex-start; }
+  .num {
+    flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--verde-osc); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; font-weight: bold; border: 2px solid var(--verde);
+  }
+  h2 { color: var(--azul); margin: 6px 0 10px; font-size: 1.25rem; }
+  h3 { color: var(--verde); margin: 18px 0 6px; font-size: 1.05rem; }
+  code, .ruta {
+    background: var(--panel2); border: 1px solid #2a3646;
+    border-radius: 6px; padding: 2px 8px;
+    font-family: Consolas, monospace; font-size: 0.9em;
+    color: #ffd479; word-break: break-all;
+  }
+  .archivo {
+    display: inline-block; background: var(--panel2);
+    border: 1px solid var(--verde-osc); border-radius: 8px;
+    padding: 6px 14px; margin: 4px 0; font-weight: 600; color: var(--verde);
+  }
+  ul { margin: 8px 0; padding-left: 22px; }
+  li { margin: 6px 0; }
+  .aviso {
+    border-left: 4px solid var(--amarillo); background: rgba(227, 195, 82, 0.08);
+    padding: 10px 16px; border-radius: 0 8px 8px 0; margin: 14px 0;
+  }
+  .tranquilo {
+    border-left: 4px solid var(--verde); background: rgba(94, 194, 106, 0.08);
+    padding: 10px 16px; border-radius: 0 8px 8px 0; margin: 14px 0;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.92em; }
+  th, td { border: 1px solid #2a3646; padding: 8px 10px; text-align: left; }
+  th { background: var(--panel2); color: var(--azul); }
+  td code { color: #ffd479; }
+  a { color: var(--azul); }
+  .pie { text-align: center; color: var(--gris); font-size: 0.85em; margin-top: 40px; }
+  details summary { cursor: pointer; color: var(--azul); font-weight: 600; margin: 8px 0; }
+  [data-lang] { display: none; }
+  body.show-en [data-lang="en"] { display: block; }
+  body.show-es [data-lang="es"] { display: block; }
+</style>
+</head>
+<body class="show-en">
+
+<div class="contenedor">
+
+<header>
+  <h1>🎮 Halo MCC - Custom Backgrounds</h1>
+  <p class="sub" data-lang="en">Put your own video as the main menu background — like the streamers do.<br>No technical knowledge needed: the scripts do the heavy lifting.</p>
+  <p class="sub" data-lang="es">Pon tu propio video como fondo del menu principal, como los streamers.<br>Sin conocimientos tecnicos: los scripts hacen todo el trabajo pesado.</p>
+  <div class="lang-switch">
+    <button id="btn-en" onclick="setLang('en')">English</button>
+    <button id="btn-es" onclick="setLang('es')">Espanol</button>
+  </div>
+</header>
+
+<div class="tranquilo" data-lang="en">
+  <b>Total peace of mind:</b> this only changes a <b>menu video</b> (it doesn't touch the game itself),
+  it makes an <b>automatic backup</b> of the original, and everything is <b>reversible in one click</b>
+  with <span class="archivo">3 - RESTORE ORIGINAL - RESTAURAR ORIGINAL</span> or Steam's
+  "Verify integrity of game files".
+</div>
+<div class="tranquilo" data-lang="es">
+  <b>Tranquilidad total:</b> esto solo cambia un <b>video del menu</b> (no toca el juego en si),
+  se hace <b>respaldo automatico</b> del original, y todo es <b>reversible en un clic</b>
+  con el script <span class="archivo">3 - RESTORE ORIGINAL - RESTAURAR ORIGINAL</span> o con la opcion
+  "Verificar integridad de archivos" de Steam.
+</div>
+
+<!-- ====================== STEP 0 ====================== -->
+<div class="tarjeta">
+  <div class="paso">
+    <div class="num">0</div>
+    <div>
+      <h2 data-lang="en">Choose your language: <span class="archivo">0 - CHOOSE LANGUAGE - ELEGIR IDIOMA.bat</span></h2>
+      <h2 data-lang="es">Elige tu idioma: <span class="archivo">0 - CHOOSE LANGUAGE - ELEGIR IDIOMA.bat</span></h2>
+      <p data-lang="en">Double-click it and choose <b>1</b> for Spanish or <b>2</b> for English. From then on every script talks to you in that language. If you skip this step, the first script you run will ask automatically.</p>
+      <p data-lang="es">Dale doble clic y elige <b>1</b> para espanol o <b>2</b> para ingles. Desde ese momento todos los scripts te hablaran en ese idioma. Si te saltas este paso, el primer script que ejecutes te preguntara automaticamente.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== STEP 1 ====================== -->
+<div class="tarjeta">
+  <div class="paso">
+    <div class="num">1</div>
+    <div>
+      <h2 data-lang="en">Double-click <span class="archivo">1 - PREPARE EVERYTHING - PREPARAR TODO.bat</span></h2>
+      <h2 data-lang="es">Doble clic en <span class="archivo">1 - PREPARE EVERYTHING - PREPARAR TODO.bat</span></h2>
+      <ul data-lang="en">
+        <li>🔍 <b>Finds the game</b> on your PC (even on another drive) and shows you the exact path.</li>
+        <li>💾 <b>Backs up the original background</b> to <span class="ruta">Documents\MCC_Respaldo_Fondos</span> (~830 MB, takes 1-2 min).</li>
+        <li>🧰 <b>Checks for the converter</b> (RAD Video Tools). If missing, opens the official download page.</li>
+        <li>📂 <b>Opens the folder</b> <span class="archivo">PUT-YOUR-VIDEO-HERE</span> where you'll drop your video.</li>
+      </ul>
+      <ul data-lang="es">
+        <li>🔍 <b>Encuentra el juego</b> en tu PC (aunque este en otro disco) y te muestra la ruta exacta.</li>
+        <li>💾 <b>Respalda el fondo original</b> en <span class="ruta">Documentos\MCC_Respaldo_Fondos</span> (~830 MB, tarda 1-2 min).</li>
+        <li>🧰 <b>Revisa si tienes el convertidor</b> (RAD Video Tools). Si te falta, te abre la pagina oficial para descargarlo.</li>
+        <li>📂 <b>Te abre la carpeta</b> <span class="archivo">PON-TU-VIDEO-AQUI</span> donde deberas soltar tu video.</li>
+      </ul>
+      <div class="aviso" data-lang="en">If Windows shows a blue "Windows protected your PC" screen, click
+      <b>"More info" → "Run anyway"</b>. This happens with any homemade script, it's normal.</div>
+      <div class="aviso" data-lang="es">Si Windows muestra una ventana azul de "Windows protegio tu PC", haz clic en
+      <b>"Mas informacion" → "Ejecutar de todas formas"</b>. Pasa con cualquier script casero, es normal.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== STEP 2 ====================== -->
+<div class="tarjeta">
+  <div class="paso">
+    <div class="num">2</div>
+    <div>
+      <h2 data-lang="en">Install RAD Video Tools (first time only)</h2>
+      <h2 data-lang="es">Instala RAD Video Tools (solo la primera vez)</h2>
+      <p data-lang="en">It's the <b>free, official</b> program for the Bink format (used by video games).
+      Step 1's script opens the page for you; if not, go to:</p>
+      <p data-lang="es">Es el programa <b>gratuito y oficial</b> del formato Bink (el que usan los videojuegos).
+      El script del paso 1 te abre la pagina; si no, entra tu mismo a:</p>
+      <p><a href="http://www.radgametools.com/bnkdown.htm">http://www.radgametools.com/bnkdown.htm</a></p>
+      <ul data-lang="en">
+        <li>Download <b>"RAD Video Tools"</b>.</li>
+        <li>Open the installer and click <b>Next → Next → Install</b>. Done.</li>
+      </ul>
+      <ul data-lang="es">
+        <li>Descarga <b>"RAD Video Tools"</b>.</li>
+        <li>Abre el instalador y dale <b>Siguiente → Siguiente → Instalar</b>. Ya esta.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== STEP 3 ====================== -->
+<div class="tarjeta">
+  <div class="paso">
+    <div class="num">3</div>
+    <div>
+      <h2 data-lang="en">Get your custom video 🎬</h2>
+      <h2 data-lang="es">Consigue tu video personalizado 🎬</h2>
+      <p data-lang="en">This is where you pick your style. Ideas on where to get one:</p>
+      <p data-lang="es">Aqui es donde tu eliges tu estilo. Ideas de donde sacarlo:</p>
+
+      <h3 data-lang="en">💡 Wallpaper Engine (the gold mine)</h3>
+      <h3 data-lang="es">💡 Wallpaper Engine (la mina de oro)</h3>
+      <ul data-lang="en">
+        <li>If you have <b>Wallpaper Engine</b> on Steam (~$4 USD), its Workshop has <b>thousands</b> of animated Halo, space, sci-fi, anime backgrounds, etc.</li>
+        <li>Many wallpapers are video files: right-click the wallpaper in Wallpaper Engine → "Open in Explorer" and copy the <code>.mp4</code>.</li>
+      </ul>
+      <ul data-lang="es">
+        <li>Si tienes <b>Wallpaper Engine</b> en Steam (~$4 USD), su Workshop tiene <b>miles</b> de fondos animados de Halo, espacio, sci-fi, anime, etc.</li>
+        <li>Muchos fondos son archivos de video: en Wallpaper Engine haz clic derecho al fondo → "Abrir en el Explorador" y copia el <code>.mp4</code>.</li>
+      </ul>
+
+      <h3 data-lang="en">📺 YouTube</h3>
+      <h3 data-lang="es">📺 YouTube</h3>
+      <ul data-lang="en">
+        <li>Search: <code>Halo ambient background 4K loop</code>, <code>Halo Infinite menu background</code>, <code>Halo relaxing ambience</code>, <code>sci-fi live wallpaper</code>.</li>
+        <li>For personal use on your own menu this is fine; just don't redistribute it as your own.</li>
+      </ul>
+      <ul data-lang="es">
+        <li>Busca: <code>Halo ambient background 4K loop</code>, <code>Halo Infinite menu background</code>, <code>Halo relaxing ambience</code>, <code>sci-fi live wallpaper</code>.</li>
+        <li>Para uso personal en tu propio menu esta bien; solo no lo redistribuyas como tuyo.</li>
+      </ul>
+
+      <h3 data-lang="en">🎮 Your own gameplay (the most "streamer" option)</h3>
+      <h3 data-lang="es">🎮 Tus propias partidas (lo mas streamer)</h3>
+      <ul data-lang="en">
+        <li>Record your best plays with the <b>Xbox Game Bar</b>: press <code>Win + Alt + R</code> to record (or <code>Win + G</code> to open the panel).</li>
+        <li>Clips are saved in <span class="ruta">Videos\Captures</span>.</li>
+      </ul>
+      <ul data-lang="es">
+        <li>Graba tus mejores jugadas con la <b>Xbox Game Bar</b>: presiona <code>Win + Alt + R</code> para grabar (o <code>Win + G</code> para abrir el panel).</li>
+        <li>Los clips quedan en <span class="ruta">Videos\Capturas</span>.</li>
+      </ul>
+
+      <h3 data-lang="en">🌌 Free video banks</h3>
+      <h3 data-lang="es">🌌 Bancos de video gratis</h3>
+      <ul data-lang="en">
+        <li><a href="https://www.pexels.com/videos/">Pexels</a> and <a href="https://pixabay.com/videos/">Pixabay</a>: search "space", "nebula", "galaxy", "sci-fi" — they look amazing as a background.</li>
+      </ul>
+      <ul data-lang="es">
+        <li><a href="https://www.pexels.com/videos/">Pexels</a> y <a href="https://pixabay.com/videos/">Pixabay</a>: busca "space", "nebula", "galaxy", "sci-fi" — quedan increibles de fondo.</li>
+      </ul>
+
+      <div class="aviso" data-lang="en">
+        <b>Recipe for the perfect video:</b> MP4 · 1920×1080 · 30 fps · between 30 seconds and 2 minutes ·
+        start and end that look similar (so the loop isn't noticeable) ·
+        <b>no audio</b> if you don't want it playing over the menu music.
+        <br><small>Fun fact: the game's original background is 2560×1080, 30 fps, 111 seconds long.</small>
+      </div>
+      <div class="aviso" data-lang="es">
+        <b>Receta del video perfecto:</b> MP4 · 1920×1080 · 30 fps · entre 30 segundos y 2 minutos ·
+        que el inicio y el final se parezcan (para que el loop no se note) ·
+        <b>sin audio</b> si no quieres que suene encima de la musica del menu.
+        <br><small>Dato curioso: el fondo original del juego es de 2560×1280, 30 fps y dura 111 segundos.</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== STEP 4 ====================== -->
+<div class="tarjeta">
+  <div class="paso">
+    <div class="num">4</div>
+    <div>
+      <h2 data-lang="en">Drop your video in <span class="archivo">PUT-YOUR-VIDEO-HERE</span></h2>
+      <h2 data-lang="es">Suelta tu video en <span class="archivo">PON-TU-VIDEO-AQUI</span></h2>
+      <p data-lang="en">Copy or drag your video into that folder (step 1 opened it for you; it's next to this file).
+      If there are several videos, the script will use <b>the most recent one</b>.</p>
+      <p data-lang="es">Copia o arrastra tu video a esa carpeta (el paso 1 te la abrio; esta junto a este archivo).
+      Si hay varios videos, el script usara <b>el mas reciente</b>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== STEP 5 ====================== -->
+<div class="tarjeta">
+  <div class="paso">
+    <div class="num">5</div>
+    <div>
+      <h2 data-lang="en">Double-click <span class="archivo">2 - CONVERT AND REPLACE - CONVERTIR Y REEMPLAZAR.bat</span></h2>
+      <h2 data-lang="es">Doble clic en <span class="archivo">2 - CONVERT AND REPLACE - CONVERTIR Y REEMPLAZAR.bat</span></h2>
+      <ul data-lang="en">
+        <li>🔄 <b>Converts</b> your video to the game's format (Bink 1) using RAD Video Tools.
+            If a window with options pops up, don't change anything and click <b>"Bink"</b>.</li>
+        <li>🛡️ <b>Checks the converted file's format</b> before installing it (avoids the classic "black background" bug).</li>
+        <li>🗂️ <b>Shows a numbered list of every menu</b>: press <b>ENTER</b> for the main menu only (the classic),
+            type <code>ALL</code> to put your video everywhere, or type numbers like <code>2,12,14</code>.
+            Menus that already have your video are marked <code>[ALREADY HAS YOUR VIDEO]</code>.</li>
+        <li>🎮 If the game is open, it offers to close it (required to replace backgrounds).</li>
+        <li>📦 <b>Backs up, installs and VERIFIES</b> each background: it re-reads the file on disk and only says
+            success if it actually changed.</li>
+        <li>📋 Every detail goes to <code>kit-log.txt</code> (next to the scripts) for easy debugging.</li>
+      </ul>
+      <ul data-lang="es">
+        <li>🔄 <b>Convierte</b> tu video al formato del juego (Bink 1) usando RAD Video Tools.
+            Si aparece una ventana con opciones, no cambies nada y presiona el boton <b>"Bink"</b>.</li>
+        <li>🛡️ <b>Verifica el formato</b> del archivo convertido antes de instalarlo (evita el clasico "fondo negro").</li>
+        <li>🗂️ <b>Muestra una lista numerada de todos los menus</b>: presiona <b>ENTER</b> para solo el menu principal (lo clasico),
+            escribe <code>TODOS</code> para ponerlo en todo, o escribe numeros como <code>2,12,14</code>.
+            Los menus que ya tienen tu video aparecen marcados con <code>[YA TIENE TU VIDEO]</code>.</li>
+        <li>🎮 Si el juego esta abierto, te ofrece cerrarlo (es obligatorio para reemplazar fondos).</li>
+        <li>📦 <b>Respalda, instala y VERIFICA</b> cada fondo: vuelve a leer el archivo en disco y solo dice
+            exito si realmente cambio.</li>
+        <li>📋 Todo el detalle queda en <code>kit-log.txt</code> (junto a los scripts) para depurar facil.</li>
+      </ul>
+      <div class="aviso" data-lang="en">If Windows blocks the copy due to permissions, the script itself offers to
+      retry as administrator. Just answer <b>Y</b> and accept the Windows prompt.</div>
+      <div class="aviso" data-lang="es">Si Windows bloquea la copia por permisos, el mismo script te ofrece
+      reintentar como administrador. Solo responde <b>S</b> y acepta la ventana de Windows.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== STEP 6 ====================== -->
+<div class="tarjeta">
+  <div class="paso">
+    <div class="num">6</div>
+    <div>
+      <h2 data-lang="en">Open the game and show it off 😎</h2>
+      <h2 data-lang="es">Abre el juego y presume 😎</h2>
+      <p data-lang="en">When it finishes, the script itself offers to open Halo MCC. The main menu now has your custom video.</p>
+      <p data-lang="es">Al terminar, el propio script te ofrece abrir Halo MCC. El menu principal ahora tendra tu video de fondo.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== MORE MENUS (same script 2) ====================== -->
+<div class="tarjeta">
+  <div class="paso">
+    <div class="num">+</div>
+    <div>
+      <h2 data-lang="en">Want your video in MORE menus? Run step 5 again</h2>
+      <h2 data-lang="es">Quieres tu video en MAS menus? Vuelve a correr el paso 5</h2>
+      <p data-lang="en">The game uses a different video for every screen: the multiplayer menu, the background that appears
+      <b>when choosing a matchmaking playlist</b>, each game's tab (CE, Halo 2, Reach...), post-match results,
+      and season backgrounds. The same script <span class="archivo">2 - CONVERT AND REPLACE</span> covers all of them:
+      double-click it again and this time, instead of pressing ENTER, type <code>ALL</code> or the numbers of the menus you want.</p>
+      <p data-lang="es">El juego usa un video distinto para cada pantalla: el menu de multijugador, el fondo que aparece
+      <b>al elegir una playlist de matchmaking</b>, las pestanas de cada juego (CE, Halo 2, Reach...), los resultados
+      post-partida y los fondos de temporada. El mismo script <span class="archivo">2 - CONVERT AND REPLACE</span> los cubre todos:
+      dale doble clic otra vez y esta vez, en lugar de presionar ENTER, escribe <code>TODOS</code> o los numeros de los menus que quieras.</p>
+      <div class="aviso" data-lang="en"><b>Tip against the "surprise original background":</b> if you saw an original background when choosing a matchmaking playlist,
+      choose the whole <b>"WHEN CHOOSING A MATCHMAKING PLAYLIST"</b> group (or simply type <code>ALL</code>).</div>
+      <div class="aviso" data-lang="es"><b>Tip anti "fondo original sorpresa":</b> si viste un fondo original al elegir una playlist de matchmaking,
+      elige el grupo <b>"AL ELEGIR PLAYLIST DE MATCHMAKING"</b> completo (o simplemente <code>TODOS</code>).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== TROUBLESHOOTING ====================== -->
+<div class="tarjeta">
+  <h2 data-lang="en">😰 Something went wrong? No panic</h2>
+  <h2 data-lang="es">😰 Algo salio mal? Cero panico</h2>
+  <ul data-lang="en">
+    <li><b>I want the original backgrounds back:</b> double-click <span class="archivo">3 - RESTORE ORIGINAL - RESTAURAR ORIGINAL.bat</span> — it restores <b>every</b> backed-up background at once. Done.</li>
+    <li><b>It said "done" but the menus still look ORIGINAL:</b> open <code>kit-log.txt</code> (next to the scripts) and check the last run:
+      <br>· If it warns about <b>multiple MCC installs</b>, the video may have gone to an install you are not playing — the log lists every path found.
+      <br>· Check the <code>COPY ... before/after</code> lines: the current version verifies every copy on disk, so a silent failure now shows as an error instead of a false success.
+      <br>· If Steam updated or verified the game recently, it may have re-downloaded the originals — just run step 5 again.
+      <br>· Also make sure the menu you are looking at is one you actually selected (each screen has its own file; type <code>ALL</code> to cover everything).</li>
+    <li><b>The background is BLACK:</b> almost certainly the video was converted to <b>Bink 2</b> (happens when "Output file" ends in <code>.bk2</code>). Even though the game's file is called <code>.bk2</code>, internally it is <b>Bink 1</b>. Fix: put your MP4 back in <span class="archivo">PUT-YOUR-VIDEO-HERE</span> and run step 5 again (the current version already converts to Bink 1 and checks the format before installing). If converting manually: in RAD Video Tools "Output file" must end in <code>.bik</code>. Meanwhile you can get the menu back with <span class="archivo">3 - RESTORE ORIGINAL</span>.</li>
+    <li><b>The game crashes or freezes on the menu:</b> the video is too heavy or uses an exotic codec. Restore the original and try a lighter 1080p (H.264) MP4.</li>
+    <li><b>I lost the backup / nothing works:</b> in Steam → right-click the game → <b>Properties → Installed Files → Verify integrity of game files</b>. Steam repairs everything automatically.</li>
+    <li><b>Reporting an issue on GitHub:</b> always attach <code>kit-log.txt</code> — it contains the whole story (paths, sizes, formats, before/after states).</li>
+  </ul>
+  <ul data-lang="es">
+    <li><b>Quiero los fondos originales de vuelta:</b> doble clic en <span class="archivo">3 - RESTORE ORIGINAL - RESTAURAR ORIGINAL.bat</span> — restaura de golpe <b>todos</b> los fondos que se hayan respaldado. Listo.</li>
+    <li><b>Dijo "listo" pero los menus siguen viendose ORIGINALES:</b> abre <code>kit-log.txt</code> (junto a los scripts) y revisa la ultima ejecucion:
+      <br>· Si avisa de <b>varias instalaciones de MCC</b>, el video pudo irse a una instalacion en la que no juegas — el log lista todas las rutas encontradas.
+      <br>· Revisa las lineas <code>COPY ... antes/despues</code>: la version actual verifica cada copia en disco, asi que un fallo silencioso ahora aparece como error en vez de exito falso.
+      <br>· Si Steam actualizo o verifico el juego hace poco, pudo re-descargar los originales — solo corre el paso 5 de nuevo.
+      <br>· Confirma tambien que el menu que estas viendo sea uno que si seleccionaste (cada pantalla tiene su propio archivo; escribe <code>TODOS</code> para cubrir todo).</li>
+    <li><b>El fondo se ve NEGRO:</b> casi seguro el video se convirtio a <b>Bink 2</b> (pasa cuando el "Output file" termina en <code>.bk2</code>). Aunque el archivo del juego se llame <code>.bk2</code>, por dentro es <b>Bink 1</b>. Solucion: vuelve a poner tu MP4 en <span class="archivo">PON-TU-VIDEO-AQUI</span> y corre de nuevo el paso 5 (la version actual del kit ya convierte a Bink 1 y revisa el formato antes de instalar). Si conviertes a mano: en RAD Video Tools el "Output file" debe terminar en <code>.bik</code>. Mientras tanto puedes recuperar el menu con <span class="archivo">3 - RESTORE ORIGINAL</span>.</li>
+    <li><b>El juego se cierra o se traba en el menu:</b> video muy pesado o codec exotico. Restaura el original y prueba con un MP4 1080p (H.264) mas ligero.</li>
+    <li><b>Perdi el respaldo / nada funciona:</b> en Steam → clic derecho al juego → <b>Propiedades → Archivos instalados → Verificar integridad de los archivos</b>. Steam repara todo solito.</li>
+    <li><b>Para reportar un problema en GitHub:</b> adjunta siempre <code>kit-log.txt</code> — ahi esta toda la historia (rutas, tamanos, formatos, antes/despues).</li>
+  </ul>
+</div>
+
+<!-- ====================== FAQ ====================== -->
+<div class="tarjeta">
+  <h2 data-lang="en">❓ Frequently asked questions</h2>
+  <h2 data-lang="es">❓ Preguntas frecuentes</h2>
+
+  <details data-lang="en">
+    <summary>Can I get banned for this?</summary>
+    <p>You are only changing a <b>decorative menu video</b>, not gameplay or match files.
+    The community has been doing this for years without issues, and MCC officially supports mods.
+    Still, no mod is ever "0% risk" — that's why this kit backs everything up and is instantly reversible.
+    If a future update ever replaces your background with the original, just run step 5 again. 😉</p>
+  </details>
+  <details data-lang="es">
+    <summary>Me pueden banear por esto?</summary>
+    <p>Estas cambiando unicamente un <b>video decorativo del menu</b>, no archivos de juego ni de las partidas.
+    La comunidad lleva anos haciendolo sin problemas y MCC ademas tiene soporte oficial de mods.
+    Aun asi, ningun mod es "riesgo 0%": por eso el kit hace respaldo y todo es reversible al instante.
+    Si un dia una actualizacion del juego reemplaza tu fondo por el original, simplemente vuelve a correr el paso 5. 😉</p>
+  </details>
+
+  <details data-lang="en">
+    <summary>Can my video have music/audio?</summary>
+    <p>Yes, but it will play <b>on top of</b> the menu music. Most people prefer a silent video.
+    If your video has audio you don't want, export it without sound using any editor (even Windows Photos / Clipchamp).</p>
+  </details>
+  <details data-lang="es">
+    <summary>Mi video puede tener musica/audio?</summary>
+    <p>Si, pero sonara <b>encima</b> de la musica del menu del juego. La mayoria prefiere un video sin audio.
+    Si tu video tiene audio y no lo quieres, la forma facil: exportalo sin sonido con cualquier editor (hasta el editor de
+    Fotos de Windows / Clipchamp).</p>
+  </details>
+
+  <details data-lang="en">
+    <summary>Can I also change each game's tab background (CE, Halo 2, Reach...)?</summary>
+    <p>Yes! Run <span class="archivo">2 - CONVERT AND REPLACE</span> again: it shows you the full menu list
+    in the terminal and you pick by number or type <code>ALL</code>.</p>
+    <p>For the curious, here are some of the files it manages (all inside the game's
+    <code>mcc\content\movies</code> folder; internally they are Bink 1 even though named .bk2):</p>
+    <table>
+      <tr><th>File</th><th>Which background</th></tr>
+      <tr><td><code>FMS_MainMenu_v2.bk2</code></td><td>Main menu (the one this kit changes by default)</td></tr>
+      <tr><td><code>FMS_h1_bg.bk2</code></td><td>Halo: Combat Evolved</td></tr>
+      <tr><td><code>FMS_h2_bg.bk2</code></td><td>Halo 2</td></tr>
+      <tr><td><code>FMS_h3_bg.bk2</code></td><td>Halo 3</td></tr>
+      <tr><td><code>FMS_h3odst_bg.bk2</code></td><td>Halo 3: ODST</td></tr>
+      <tr><td><code>FMS_hr_bg.bk2</code></td><td>Halo: Reach</td></tr>
+      <tr><td><code>FMS_h4_bg.bk2</code></td><td>Halo 4</td></tr>
+      <tr><td><code>FMS_mp_bg.bk2</code></td><td>Multiplayer menu</td></tr>
+      <tr><td><code>FMS_player_customization.bk2</code></td><td>Player customization</td></tr>
+    </table>
+  </details>
+  <details data-lang="es">
+    <summary>Puedo cambiar tambien los fondos de cada juego (CE, Halo 2, Reach...)?</summary>
+    <p>Si! Vuelve a correr <span class="archivo">2 - CONVERT AND REPLACE</span>: te muestra la lista completa de
+    menus en la terminal y eliges con numeros o escribes <code>TODOS</code>.</p>
+    <p>Para los curiosos, estos son algunos de los archivos que maneja (todos en la carpeta
+    <code>mcc\content\movies</code> del juego; por dentro son Bink 1 aunque se llamen .bk2):</p>
+    <table>
+      <tr><th>Archivo</th><th>Que fondo es</th></tr>
+      <tr><td><code>FMS_MainMenu_v2.bk2</code></td><td>Menu principal (el que cambia este kit por defecto)</td></tr>
+      <tr><td><code>FMS_h1_bg.bk2</code></td><td>Halo: Combat Evolved</td></tr>
+      <tr><td><code>FMS_h2_bg.bk2</code></td><td>Halo 2</td></tr>
+      <tr><td><code>FMS_h3_bg.bk2</code></td><td>Halo 3</td></tr>
+      <tr><td><code>FMS_h3odst_bg.bk2</code></td><td>Halo 3: ODST</td></tr>
+      <tr><td><code>FMS_hr_bg.bk2</code></td><td>Halo: Reach</td></tr>
+      <tr><td><code>FMS_h4_bg.bk2</code></td><td>Halo 4</td></tr>
+      <tr><td><code>FMS_mp_bg.bk2</code></td><td>Menu multijugador</td></tr>
+      <tr><td><code>FMS_player_customization.bk2</code></td><td>Personalizacion de jugador</td></tr>
+    </table>
+  </details>
+
+  <details data-lang="en">
+    <summary>How heavy can my video be?</summary>
+    <p>The original background weighs ~830 MB, so there's plenty of room. A 1080p MP4, 1-2 minutes long,
+    converted to .bik usually ends up between 100 and 500 MB. Shorter and lighter means a faster-loading menu.</p>
+  </details>
+  <details data-lang="es">
+    <summary>Que tan pesado puede ser mi video?</summary>
+    <p>El fondo original pesa ~830 MB, asi que hay margen de sobra. Un MP4 1080p de 1-2 minutos convertido
+    a .bik suele quedar entre 100 y 500 MB. Mientras mas corto y ligero, mas rapido carga el menu.</p>
+  </details>
+
+  <details data-lang="en">
+    <summary>Is this fan project affiliated with Microsoft or 343 Industries?</summary>
+    <p>No. This is an unofficial, community-made tool. "Halo" and "Master Chief Collection" are trademarks
+    of Microsoft Corporation. This project is not endorsed by or affiliated with Microsoft or 343 Industries.</p>
+  </details>
+  <details data-lang="es">
+    <summary>Este proyecto esta afiliado a Microsoft o 343 Industries?</summary>
+    <p>No. Esta es una herramienta no oficial hecha por la comunidad. "Halo" y "Master Chief Collection" son
+    marcas registradas de Microsoft Corporation. Este proyecto no esta avalado ni afiliado a Microsoft o 343 Industries.</p>
+  </details>
+</div>
+
+<p class="pie" data-lang="en">Made for Halo: The Master Chief Collection (Steam, AppID 976730) · Everything reversible · May the best Spartan win 💚</p>
+<p class="pie" data-lang="es">Kit creado para Halo: The Master Chief Collection (Steam, AppID 976730) · Todo reversible · Que gane el mejor Spartan 💚</p>
+
+</div>
+
+<script>
+function setLang(lang) {
+  document.body.classList.remove('show-en', 'show-es');
+  document.body.classList.add('show-' + lang);
+  document.getElementById('btn-en').classList.toggle('activo', lang === 'en');
+  document.getElementById('btn-es').classList.toggle('activo', lang === 'es');
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('mcc-guide-lang', lang); } catch (e) {}
+}
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('mcc-guide-lang'); } catch (e) {}
+  if (!saved) { saved = (navigator.language || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'; }
+  setLang(saved);
+})();
+</script>
+
+</body>
+</html>
