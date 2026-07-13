@@ -13,6 +13,10 @@ No coding required. Double-click scripts do everything: find your game, back up 
 ![PRs welcome](https://img.shields.io/badge/PRs-welcome-e3c352)
 ![Bilingual](https://img.shields.io/badge/language-EN%20%2F%20ES-lightgrey)
 
+![Halo MCC menu playing a custom animated background, staying consistent across the main menu, multiplayer menu, and matchmaking playlist screen](assets/demo.gif)
+
+<sub>Same custom background, no longer reverting to the original when you open Multiplayer or pick a playlist.</sub>
+
 </div>
 
 ---
@@ -49,6 +53,7 @@ Full step-by-step guide with screenshots-style walkthrough, video-source ideas, 
 ## Repository structure
 
 ```
+assets/demo.gif                                Demo GIF used in this README
 0 - CHOOSE LANGUAGE - ELEGIR IDIOMA.bat        Pick English or Español
 1 - PREPARE EVERYTHING - PREPARAR TODO.bat     Find game, back up, check converter
 2 - CONVERT AND REPLACE - ....bat              Convert + choose menus + verified install

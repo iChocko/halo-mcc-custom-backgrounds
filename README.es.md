@@ -13,6 +13,10 @@ No necesitas saber programar. Los scripts de doble clic hacen todo: encuentran t
 ![PRs bienvenidos](https://img.shields.io/badge/PRs-bienvenidos-e3c352)
 ![Bilingue](https://img.shields.io/badge/idioma-EN%20%2F%20ES-lightgrey)
 
+![Menu de Halo MCC reproduciendo un fondo animado personalizado, consistente entre el menu principal, el menu multijugador y la pantalla de seleccion de playlist](assets/demo.gif)
+
+<sub>El mismo fondo personalizado, sin volver al original al entrar a Multijugador o elegir una playlist.</sub>
+
 </div>
 
 ---
@@ -49,6 +53,7 @@ Guia completa paso a paso con ideas de donde conseguir video y solucion de probl
 ## Estructura del repositorio
 
 ```
+assets/demo.gif                                GIF de demostracion usado en este README
 0 - CHOOSE LANGUAGE - ELEGIR IDIOMA.bat        Elegir Español o English
 1 - PREPARE EVERYTHING - PREPARAR TODO.bat     Encontrar juego, respaldar, revisar convertidor
 2 - CONVERT AND REPLACE - ....bat              Convertir + elegir menus + instalacion verificada
